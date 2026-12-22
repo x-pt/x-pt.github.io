@@ -1,55 +1,36 @@
-# X Project Template
+# X-PT Website
 
-[![CI](https://github.com/x-pt/x-pt.github.io/actions/workflows/pages.yml/badge.svg)](https://github.com/x-pt/x-pt.github.io/actions)
+[![GitHub Pages](https://github.com/x-pt/x-pt.github.io/actions/workflows/pages.yml/badge.svg)](https://github.com/x-pt/x-pt.github.io/actions/workflows/pages.yml)
 
-A streamlined template for rapidly initializing and structuring projects on GitHub.
-
-## Prerequisites
-
-- Python 3.8 or higher
-- cookiecutter
-
-Install Cookiecutter:
-
-```bash
-uv tool install cookiecutter    # if no uv, follow this guide: https://docs.astral.sh/uv/
-```
-
-## Features
-
-- Support for multiple programming languages:
-    - CUDA
-    - C++
-    - Go
-    - Python
-    - Rust
-    - TypeScript
-- Pre-configured CI/CD pipeline
-- Best practices for project structure
-- Easy customization options
+Source for the [X-PT](https://x-pt.github.io) landing page: a static, dependency-free site for the X Project Template collection.
 
 ## Quick Start
 
-Use the following commands to generate project templates:
+No build step is required. Serve the repository root with any static file server:
 
 ```bash
-# Generate a dynamic project template
-cookiecutter gh:x-pt/template
-
-# Generate language-specific templates
-cookiecutter gh:x-pt/template --directory template/cuda  # CUDA
-cookiecutter gh:x-pt/template --directory template/cxx   # C++
-cookiecutter gh:x-pt/template --directory template/go    # Go
-cookiecutter gh:x-pt/template --directory template/py    # Python
-cookiecutter gh:x-pt/template --directory template/rs    # Rust
-cookiecutter gh:x-pt/template --directory template/ts    # TypeScript
+python3 -m http.server 8000
 ```
 
-## Usage
+Then open <http://localhost:8000>.
 
-1. Run one of the Quick Start commands above.
-2. Follow the prompts to customize your project.
-3. Navigate to your new project directory.
-4. Start developing with a well-structured project template!
+## Structure
 
-For more detailed information and advanced usage, please visit our [GitHub repository](https://github.com/x-pt).
+| Path                          | Purpose                                    |
+| ----------------------------- | ------------------------------------------ |
+| `index.html`                  | Landing page                               |
+| `styles.css`                  | Responsive light/dark styles               |
+| `script.js`                   | Theme toggle and command copy interactions |
+| `favicon.svg`                 | Site icon and brand mark                   |
+| `404.html`                    | Custom Not Found page                      |
+| `robots.txt` / `sitemap.xml`  | Search engine metadata                     |
+| `.github/workflows/pages.yml` | GitHub Pages deployment                    |
+
+## Deployment
+
+Pushes to `main` deploy the static site through GitHub Pages. The `.nojekyll` file serves the site files verbatim.
+
+## Related Projects
+
+- [x-pt/template](https://github.com/x-pt/template) — Cookiecutter templates for Python, Go, Rust, TypeScript, C++, and CUDA.
+- [x-pt](https://github.com/x-pt) — Organization profile.

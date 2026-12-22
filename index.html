@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#0b1220">
+    <title>X-PT · X Project Template — Modern GitHub project scaffolds</title>
+    <meta name="description" content="X-PT provides production-ready Cookiecutter templates for Python, Go, Rust, TypeScript, C++, and CUDA with modern tooling, CI/CD, containers, and release automation.">
+    <link rel="canonical" href="https://x-pt.github.io/">
+    <meta property="og:title" content="X-PT · X Project Template">
+    <meta property="og:description" content="Production-ready Cookiecutter templates for modern GitHub projects.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://x-pt.github.io/">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <script>
+        (() => {
+            try {
+                const saved = localStorage.getItem("xpt-theme");
+                const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+            } catch (_) {
+                // Keep the default light theme when storage is unavailable.
+            }
+        })();
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#top" aria-label="X-PT home">
+                <img src="/favicon.svg" width="32" height="32" alt="">
+                <span>X-PT</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Primary">
+                <a href="#templates">Templates</a>
+                <a href="#features">Features</a>
+                <a href="#quick-start">Quick start</a>
+                <a href="#examples">Examples</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="icon-button theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+                    <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+                    </svg>
+                    <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+                    </svg>
+                </button>
+                <a class="button button-small" href="https://github.com/x-pt/template" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero" id="top">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        Cookiecutter-powered project scaffolds
+                    </p>
+                    <h1>Start your next project with <span class="gradient-text">production-ready foundations.</span></h1>
+                    <p class="lead">
+                        Six opinionated starter templates for GitHub — modern toolchains, CI/CD, Git hooks,
+                        containers, and release automation configured before your first commit.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#quick-start">
+                            Get started
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                        </a>
+                        <a class="button button-secondary" href="#templates">Explore templates</a>
+                    </div>
+                    <ul class="hero-meta" aria-label="Project highlights">
+                        <li>6 languages</li>
+                        <li>8 live examples</li>
+                        <li>MIT licensed</li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="terminal" aria-label="Example project scaffold output">
+                        <div class="terminal-bar">
+                            <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="terminal-title">~/projects</span>
+                        </div>
+                        <pre><code><span class="t-prompt">$</span> uvx cookiecutter gh:x-pt/template
+<span class="t-ok">✓</span> Select template <span class="t-accent">py</span>
+<span class="t-ok">✓</span> Generated <span class="t-accent">my-awesome-project</span>
+
+<span class="t-tree">├─</span> .github/workflows/ci.yml
+<span class="t-tree">├─</span> .pre-commit-config.yaml
+<span class="t-tree">├─</span> Dockerfile + compose.yml
+<span class="t-tree">└─</span> Makefile</code></pre>
+                    </div>
+                    <div class="orbit-card orbit-card-top" aria-hidden="true">
+                        <span class="orbit-dot"></span>
+                        <span>uv · ruff · ty</span>
+                    </div>
+                    <div class="orbit-card orbit-card-bottom" aria-hidden="true">
+                        <span class="orbit-dot orbit-dot-alt"></span>
+                        <span>prek hooks ready</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="templates">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Templates</p>
+                    <h2>One command. Six modern stacks.</h2>
+                    <p>Choose a language, answer a few prompts, and start from a clean, tested baseline rather than a blank folder.</p>
+                </div>
+
+                <div class="template-grid">
+                    <article class="template-card">
+                        <div class="card-top">
+                            <span class="lang-badge lang-py" aria-hidden="true">py</span>
+                            <h3><a href="https://github.com/x-pt/template/tree/main/template/py" target="_blank" rel="noopener noreferrer">Python</a></h3>
+                        </div>
+                        <p>Typed package scaffold with uv-managed dependencies, linting, coverage, and a small HTTP server example.</p>
+                        <ul class="chips" aria-label="Python tooling">
+                            <li>Python 3.10–3.14</li>
+                            <li>uv_build</li>
+                            <li>ruff</li>
+                            <li>ty</li>
+                            <li>prek</li>
+                        </ul>
+                        <a class="card-link" href="https://github.com/x-pt/example-py" target="_blank" rel="noopener noreferrer">Live example <span aria-hidden="true">→</span></a>
+                    </article>
+
+                    <article class="template-card">
+                        <div class="card-top">
+                            <span class="lang-badge lang-go" aria-hidden="true">go</span>
+                            <h3><a href="https://github.com/x-pt/template/tree/main/template/go" target="_blank" rel="noopener noreferrer">Go</a></h3>
+                        </div>
+                        <p>Conventional CLI layout with Cobra, Viper, GolangCI-Lint v2, tests, and a distroless container image.</p>
+                        <ul class="chips" aria-label="Go tooling">
+                            <li>Go 1.23–1.27</li>
+                            <li>Cobra</li>
+                            <li>Viper</li>
+                            <li>GolangCI-Lint v2</li>
+                        </ul>
+                        <a class="card-link" href="https://github.com/x-pt/example-go" target="_blank" rel="noopener noreferrer">Live example <span aria-hidden="true">→</span></a>
+                    </article>
+
+                    <article class="template-card">
+                        <div class="card-top">
+                            <span class="lang-badge lang-rs" aria-hidden="true">rs</span>
+                            <h3><a href="https://github.com/x-pt/template/tree/main/template/rs" target="_blank" rel="noopener noreferrer">Rust</a></h3>
+                        </div>
+                        <p>Rust 2024 bin or lib crate with strict lints, rustfmt 2024 style, cross builds, and husky-rs hooks.</p>
+                        <ul class="chips" aria-label="Rust tooling">
+                            <li>Rust 2024</li>
+                            <li>Cargo</li>
+                            <li>clippy</li>
+                            <li>husky-rs</li>
+                        </ul>
+                        <a class="card-link" href="https://github.com/x-pt/example-rs" target="_blank" rel="noopener noreferrer">Live example <span aria-hidden="true">→</span></a>
+                    </article>
+
+                    <article class="template-card">
+                        <div class="card-top">
+                            <span class="lang-badge lang-ts" aria-hidden="true">ts</span>
+                            <h3><a href="https://github.com/x-pt/template/tree/main/template/ts" target="_blank" rel="noopener noreferrer">TypeScript</a></h3>
+                        </div>
+                        <p>Vite+ toolchain for fast checks, coverage, bundling, and publishing with a committed pnpm lockfile.</p>
+                        <ul class="chips" aria-label="TypeScript tooling">
+                            <li>Node 22 / 24</li>
+                            <li>Vite+</li>
+                            <li>Vitest</li>
+                            <li>Oxlint</li>
+                            <li>pnpm</li>
+                        </ul>
+                        <a class="card-link" href="https://github.com/x-pt/example-ts" target="_blank" rel="noopener noreferrer">Live example <span aria-hidden="true">→</span></a>
+                    </article>
+
+                    <article class="template-card">
+                        <div class="card-top">
+                            <span class="lang-badge lang-cxx" aria-hidden="true">cxx</span>
+                            <h3><a href="https://github.com/x-pt/template/tree/main/template/cxx" target="_blank" rel="noopener noreferrer">C++</a></h3>
+                        </div>
+                        <p>CMake presets or XMake with package-managed dependencies, GoogleTest, clang-format, and prek hooks.</p>
+                        <ul class="chips" aria-label="C++ tooling">
+                            <li>C++11–26</li>
+                            <li>CMake</li>
+                            <li>XMake</li>
+                            <li>clang-format</li>
+                        </ul>
+                        <div class="card-links">
+                            <a class="card-link" href="https://github.com/x-pt/example-cxx-cmake" target="_blank" rel="noopener noreferrer">CMake example <span aria-hidden="true">→</span></a>
+                            <a class="card-link" href="https://github.com/x-pt/example-cxx-xmake" target="_blank" rel="noopener noreferrer">XMake example <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="template-card">
+                        <div class="card-top">
+                            <span class="lang-badge lang-cuda" aria-hidden="true">cuda</span>
+                            <h3><a href="https://github.com/x-pt/template/tree/main/template/cuda" target="_blank" rel="noopener noreferrer">CUDA</a></h3>
+                        </div>
+                        <p>CUDA C++ project with CMake or XMake, GoogleTest with GPU-aware skipping, and clang-format hooks.</p>
+                        <ul class="chips" aria-label="CUDA tooling">
+                            <li>CUDA C++</li>
+                            <li>CMake</li>
+                            <li>XMake</li>
+                            <li>GoogleTest</li>
+                        </ul>
+                        <div class="card-links">
+                            <a class="card-link" href="https://github.com/x-pt/example-cuda-cmake" target="_blank" rel="noopener noreferrer">CMake example <span aria-hidden="true">→</span></a>
+                            <a class="card-link" href="https://github.com/x-pt/example-cuda-xmake" target="_blank" rel="noopener noreferrer">XMake example <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-soft" id="features">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Built in</p>
+                    <h2>Everything wired before your first commit.</h2>
+                    <p>Shared engineering habits across every template, adapted to each language's native ecosystem.</p>
+                </div>
+
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M4 12h4l2-6 4 12 2-6h4"></path></svg>
+                        </span>
+                        <h3>CI/CD ready</h3>
+                        <p>GitHub Actions matrices for linting, tests, builds, Docker images, and runtime smoke checks.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                        </span>
+                        <h3>Git hooks enforced</h3>
+                        <p>prek, Husky, or husky-rs depending on the stack, plus conventional commit checks out of the box.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"></path></svg>
+                        </span>
+                        <h3>Containers included</h3>
+                        <p>Multi-stage Dockerfiles and Compose files for runnable templates, using readable base image tags.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><path d="M7 7h.01"></path></svg>
+                        </span>
+                        <h3>Release automation</h3>
+                        <p>git-cliff powered release notes, GitHub releases, and cross-compiled binary artifacts where relevant.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                        </span>
+                        <h3>Readable dependencies</h3>
+                        <p>Renovate configured for clear version tags — no digest pinning — so upgrades stay easy to review.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                        </span>
+                        <h3>Docs &amp; project hygiene</h3>
+                        <p>README, development guides, SECURITY, CODE_OF_CONDUCT, CONTRIBUTING, issue and PR templates.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="quick-start">
+            <div class="container quick-start-grid">
+                <div class="quick-start-copy">
+                    <p class="eyebrow">Quick start</p>
+                    <h2>From zero to a new repository in under a minute.</h2>
+                    <p>Use <strong>uv</strong> for a zero-install run, or install Cookiecutter once if you prefer. Both paths generate the same project.</p>
+                    <ol class="steps">
+                        <li>
+                            <span class="step-number">1</span>
+                            <div>
+                                <h3>Pick a template</h3>
+                                <p>Select Python, Go, Rust, TypeScript, C++, or CUDA from the prompt.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-number">2</span>
+                            <div>
+                                <h3>Answer a few prompts</h3>
+                                <p>Set project metadata and language-specific options such as build tool or crate type.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-number">3</span>
+                            <div>
+                                <h3>Push with confidence</h3>
+                                <p>Hooks, workflows, containers, and release tooling are already in place.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="quick-start-code">
+                    <div class="code-block">
+                        <div class="code-head">
+                            <span>Recommended · uv</span>
+                            <button class="copy-btn" type="button" data-copy>Copy</button>
+                        </div>
+                        <pre><code>uvx cookiecutter gh:x-pt/template</code></pre>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-head">
+                            <span>Or install once</span>
+                            <button class="copy-btn" type="button" data-copy>Copy</button>
+                        </div>
+                        <pre><code>uv tool install cookiecutter
+cookiecutter gh:x-pt/template</code></pre>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-head">
+                            <span>Non-interactive Python project</span>
+                            <button class="copy-btn" type="button" data-copy>Copy</button>
+                        </div>
+                        <pre><code>uvx cookiecutter --no-input --directory template/py -o . gh:x-pt/template</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-soft" id="examples">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Live examples</p>
+                    <h2>Preview before you scaffold.</h2>
+                    <p>Each template variant is regenerated automatically after every passing CI run on the template repository.</p>
+                </div>
+
+                <div class="example-grid">
+                    <a class="example-card" href="https://github.com/x-pt/example-py" target="_blank" rel="noopener noreferrer">
+                        <span class="lang-badge lang-py" aria-hidden="true">py</span>
+                        <div>
+                            <h3>example-py</h3>
+                            <p>Python · uv · ty · prek</p>
+                        </div>
+                        <span class="external-mark" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="example-card" href="https://github.com/x-pt/example-go" target="_blank" rel="noopener noreferrer">
+                        <span class="lang-badge lang-go" aria-hidden="true">go</span>
+                        <div>
+                            <h3>example-go</h3>
+                            <p>Go · Cobra · GolangCI-Lint</p>
+                        </div>
+                        <span class="external-mark" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="example-card" href="https://github.com/x-pt/example-rs" target="_blank" rel="noopener noreferrer">
+                        <span class="lang-badge lang-rs" aria-hidden="true">rs</span>
+                        <div>
+                            <h3>example-rs</h3>
+                            <p>Rust 2024 · husky-rs</p>
+                        </div>
+                        <span class="external-mark" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="example-card" href="https://github.com/x-pt/example-ts" target="_blank" rel="noopener noreferrer">
+                        <span class="lang-badge lang-ts" aria-hidden="true">ts</span>
+                        <div>
+                            <h3>example-ts</h3>
+                            <p>TypeScript · Vite+ · pnpm</p>
+                        </div>
+                        <span class="external-mark" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="example-card" href="https://github.com/x-pt/example-cxx-cmake" target="_blank" rel="noopener noreferrer">
+                        <span class="lang-badge lang-cxx" aria-hidden="true">cxx</span>
+                        <div>
+                            <h3>example-cxx-cmake</h3>
+                            <p>C++ · CMake presets</p>
+                        </div>
+                        <span class="external-mark" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="example-card" href="https://github.com/x-pt/example-cxx-xmake" target="_blank" rel="noopener noreferrer">
+                        <span class="lang-badge lang-cxx" aria-hidden="true">cxx</span>
+                        <div>
+                            <h3>example-cxx-xmake</h3>
+                            <p>C++ · XMake packages</p>
+                        </div>
+                        <span class="external-mark" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="example-card" href="https://github.com/x-pt/example-cuda-cmake" target="_blank" rel="noopener noreferrer">
+                        <span class="lang-badge lang-cuda" aria-hidden="true">cuda</span>
+                        <div>
+                            <h3>example-cuda-cmake</h3>
+                            <p>CUDA · CMake · GoogleTest</p>
+                        </div>
+                        <span class="external-mark" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="example-card" href="https://github.com/x-pt/example-cuda-xmake" target="_blank" rel="noopener noreferrer">
+                        <span class="lang-badge lang-cuda" aria-hidden="true">cuda</span>
+                        <div>
+                            <h3>example-cuda-xmake</h3>
+                            <p>CUDA · XMake · GoogleTest</p>
+                        </div>
+                        <span class="external-mark" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-card">
+                    <div>
+                        <p class="eyebrow">Ready when you are</p>
+                        <h2>Start your next repository with a solid foundation.</h2>
+                        <p>Explore the template source, read the docs, or generate a project right now.</p>
+                    </div>
+                    <div class="cta-actions">
+                        <a class="button button-primary" href="https://github.com/x-pt/template" target="_blank" rel="noopener noreferrer">
+                            Browse template repo
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                        </a>
+                        <a class="button button-secondary" href="https://github.com/x-pt/template/blob/main/README.md" target="_blank" rel="noopener noreferrer">Read documentation</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a class="brand" href="#top" aria-label="X-PT home">
+                    <img src="/favicon.svg" width="28" height="28" alt="">
+                    <span>X-PT</span>
+                </a>
+                <p class="footer-note">Modern Cookiecutter templates for GitHub projects.</p>
+            </div>
+            <nav class="footer-links" aria-label="Project links">
+                <a href="https://github.com/x-pt/template" target="_blank" rel="noopener noreferrer">Template repo</a>
+                <a href="https://github.com/x-pt/template/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a>
+                <a href="https://github.com/x-pt/template/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
+                <a href="https://github.com/x-pt/template/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">License</a>
+            </nav>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="year">2026</span> X-PT</span>
+            <span>Maintained by <a href="https://github.com/pplmx" target="_blank" rel="noopener noreferrer">@pplmx</a></span>
+        </div>
+    </footer>
+
+    <span class="sr-only" id="copy-status" aria-live="polite"></span>
+    <script src="/script.js" defer></script>
+</body>
+</html>
