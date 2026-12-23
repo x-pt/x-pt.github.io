@@ -133,12 +133,13 @@
                             <span class="lang-badge lang-py" aria-hidden="true">py</span>
                             <h3><a href="https://github.com/x-pt/template/tree/main/template/py" target="_blank" rel="noopener noreferrer">Python</a></h3>
                         </div>
-                        <p>Typed package scaffold with uv-managed dependencies, linting, coverage, and a small HTTP server example.</p>
+                        <p>Typed package scaffold with uv-managed dependencies, pytest 9, coverage, and a small HTTP server example.</p>
                         <ul class="chips" aria-label="Python tooling">
-                            <li>Python 3.10–3.14</li>
+                            <li>Python 3.14–3.15</li>
                             <li>uv_build</li>
                             <li>ruff</li>
                             <li>ty</li>
+                            <li>pytest 9</li>
                             <li>prek</li>
                         </ul>
                         <a class="card-link" href="https://github.com/x-pt/example-py" target="_blank" rel="noopener noreferrer">Live example <span aria-hidden="true">→</span></a>
@@ -149,12 +150,13 @@
                             <span class="lang-badge lang-go" aria-hidden="true">go</span>
                             <h3><a href="https://github.com/x-pt/template/tree/main/template/go" target="_blank" rel="noopener noreferrer">Go</a></h3>
                         </div>
-                        <p>Conventional CLI layout with Cobra, Viper, GolangCI-Lint v2, tests, and a distroless container image.</p>
+                        <p>Conventional CLI layout with Cobra, Viper, GolangCI-Lint v2, GoReleaser releases, tests, and a distroless container image.</p>
                         <ul class="chips" aria-label="Go tooling">
-                            <li>Go 1.23–1.27</li>
+                            <li>Go 1.26–1.27</li>
                             <li>Cobra</li>
                             <li>Viper</li>
                             <li>GolangCI-Lint v2</li>
+                            <li>GoReleaser</li>
                         </ul>
                         <a class="card-link" href="https://github.com/x-pt/example-go" target="_blank" rel="noopener noreferrer">Live example <span aria-hidden="true">→</span></a>
                     </article>
@@ -164,9 +166,9 @@
                             <span class="lang-badge lang-rs" aria-hidden="true">rs</span>
                             <h3><a href="https://github.com/x-pt/template/tree/main/template/rs" target="_blank" rel="noopener noreferrer">Rust</a></h3>
                         </div>
-                        <p>Rust 2024 bin or lib crate with strict lints, rustfmt 2024 style, cross builds, and husky-rs hooks.</p>
+                        <p>Rust 1.100+ bin or lib crate with strict lints, rustfmt 2024 style, cross builds, checksummed releases, and husky-rs hooks.</p>
                         <ul class="chips" aria-label="Rust tooling">
-                            <li>Rust 2024</li>
+                            <li>Rust 1.100+ · 2024</li>
                             <li>Cargo</li>
                             <li>clippy</li>
                             <li>husky-rs</li>
@@ -179,9 +181,9 @@
                             <span class="lang-badge lang-ts" aria-hidden="true">ts</span>
                             <h3><a href="https://github.com/x-pt/template/tree/main/template/ts" target="_blank" rel="noopener noreferrer">TypeScript</a></h3>
                         </div>
-                        <p>Vite+ toolchain for fast checks, coverage, bundling, and publishing with a committed pnpm lockfile.</p>
+                        <p>Vite+ toolchain for fast checks, coverage, bundling, and release tarballs with a committed pnpm lockfile.</p>
                         <ul class="chips" aria-label="TypeScript tooling">
-                            <li>Node 22 / 24</li>
+                            <li>Node 22 / 24 / 26</li>
                             <li>Vite+</li>
                             <li>Vitest</li>
                             <li>Oxlint</li>
@@ -195,7 +197,7 @@
                             <span class="lang-badge lang-cxx" aria-hidden="true">cxx</span>
                             <h3><a href="https://github.com/x-pt/template/tree/main/template/cxx" target="_blank" rel="noopener noreferrer">C++</a></h3>
                         </div>
-                        <p>CMake presets or XMake with package-managed dependencies, GoogleTest, clang-format, and prek hooks.</p>
+                        <p>C++11–26 CMake presets or XMake project with spdlog, cpp-httplib, GoogleTest, clang-format, and prek hooks.</p>
                         <ul class="chips" aria-label="C++ tooling">
                             <li>C++11–26</li>
                             <li>CMake</li>
@@ -213,9 +215,9 @@
                             <span class="lang-badge lang-cuda" aria-hidden="true">cuda</span>
                             <h3><a href="https://github.com/x-pt/template/tree/main/template/cuda" target="_blank" rel="noopener noreferrer">CUDA</a></h3>
                         </div>
-                        <p>CUDA C++ project with CMake or XMake, GoogleTest with GPU-aware skipping, and clang-format hooks.</p>
+                        <p>CUDA 13.3.1 C++ project with CMake or XMake, GoogleTest with GPU-aware skipping, and clang-format hooks.</p>
                         <ul class="chips" aria-label="CUDA tooling">
-                            <li>CUDA C++</li>
+                            <li>CUDA 13.3.1</li>
                             <li>CMake</li>
                             <li>XMake</li>
                             <li>GoogleTest</li>
@@ -243,7 +245,7 @@
                             <svg class="icon" viewBox="0 0 24 24"><path d="M4 12h4l2-6 4 12 2-6h4"></path></svg>
                         </span>
                         <h3>CI/CD ready</h3>
-                        <p>GitHub Actions matrices for linting, tests, builds, Docker images, and runtime smoke checks.</p>
+                        <p>GitHub Actions matrices across every supported runtime, plus linting, builds, Docker images, and smoke checks.</p>
                     </article>
                     <article class="feature-card">
                         <span class="feature-icon" aria-hidden="true">
@@ -257,14 +259,14 @@
                             <svg class="icon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"></path></svg>
                         </span>
                         <h3>Containers included</h3>
-                        <p>Multi-stage Dockerfiles and Compose files for runnable templates, using readable base image tags.</p>
+                        <p>Multi-stage Dockerfiles with Debian Trixie and Ubuntu 24.04 runtimes, Compose files, and readable base image tags.</p>
                     </article>
                     <article class="feature-card">
                         <span class="feature-icon" aria-hidden="true">
                             <svg class="icon" viewBox="0 0 24 24"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><path d="M7 7h.01"></path></svg>
                         </span>
                         <h3>Release automation</h3>
-                        <p>git-cliff powered release notes, GitHub releases, and cross-compiled binary artifacts where relevant.</p>
+                        <p>git-cliff release notes and GitHub releases with binaries, wheels, npm tarballs, and SHA-256 checksums.</p>
                     </article>
                     <article class="feature-card">
                         <span class="feature-icon" aria-hidden="true">
@@ -355,7 +357,7 @@ cookiecutter gh:x-pt/template</code></pre>
                         <span class="lang-badge lang-py" aria-hidden="true">py</span>
                         <div>
                             <h3>example-py</h3>
-                            <p>Python · uv · ty · prek</p>
+                            <p>Python 3.14 · uv · ty · pytest 9</p>
                         </div>
                         <span class="external-mark" aria-hidden="true">↗</span>
                     </a>
@@ -363,7 +365,7 @@ cookiecutter gh:x-pt/template</code></pre>
                         <span class="lang-badge lang-go" aria-hidden="true">go</span>
                         <div>
                             <h3>example-go</h3>
-                            <p>Go · Cobra · GolangCI-Lint</p>
+                            <p>Go 1.27 · Cobra · GoReleaser</p>
                         </div>
                         <span class="external-mark" aria-hidden="true">↗</span>
                     </a>
@@ -371,7 +373,7 @@ cookiecutter gh:x-pt/template</code></pre>
                         <span class="lang-badge lang-rs" aria-hidden="true">rs</span>
                         <div>
                             <h3>example-rs</h3>
-                            <p>Rust 2024 · husky-rs</p>
+                            <p>Rust 1.100+ · husky-rs</p>
                         </div>
                         <span class="external-mark" aria-hidden="true">↗</span>
                     </a>
@@ -379,7 +381,7 @@ cookiecutter gh:x-pt/template</code></pre>
                         <span class="lang-badge lang-ts" aria-hidden="true">ts</span>
                         <div>
                             <h3>example-ts</h3>
-                            <p>TypeScript · Vite+ · pnpm</p>
+                            <p>TypeScript · Vite+ · Node 26</p>
                         </div>
                         <span class="external-mark" aria-hidden="true">↗</span>
                     </a>
